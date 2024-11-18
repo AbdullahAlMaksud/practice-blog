@@ -1,4 +1,6 @@
 "use client";
+import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { dark, light } from "@clerk/themes";
 import { Button, Navbar, TextInput } from "flowbite-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
@@ -37,29 +39,40 @@ const Header = () => {
         >
           {theme === "light" ? <FaSun /> : <FaMoon />}
         </Button>
-        <Link href={"/sign-in"}>
-          <Button gradientDuoTone="purpleToBlue" outline>
-            Sign In
-          </Button>
-        </Link>
+
+        <SignedIn>
+          <UserButton
+            appearance={{
+              baseTheme: theme === "light" ? light : dark,
+            }}
+          />
+        </SignedIn>
+        <SignedOut>
+          <Link href="/sign-in">
+            <Button gradientDuoTone="purpleToBlue" outline>
+              Sign In
+            </Button>
+          </Link>
+        </SignedOut>
         <Navbar.Toggle />
       </div>
-      <Navbar.Collapse />
-      <Link href={"/about"}>
-        <Navbar.Link active={path === "/about"} as="div">
-          About
-        </Navbar.Link>
-      </Link>
-      <Link href={"/projects"}>
-        <Navbar.Link active={path === "/projects"} as="div">
-          Projects
-        </Navbar.Link>
-      </Link>
-      <Link href={"/about"}>
-        <Navbar.Link active={path === "/"} as="div">
-          Home
-        </Navbar.Link>
-      </Link>
+      <Navbar.Collapse>
+        <Link href="/">
+          <Navbar.Link active={path === "/"} as={"div"}>
+            Home
+          </Navbar.Link>
+        </Link>
+        <Link href="/about">
+          <Navbar.Link active={path === "/about"} as={"div"}>
+            About
+          </Navbar.Link>
+        </Link>
+        <Link href="/projects">
+          <Navbar.Link active={path === "/projects"} as={"div"}>
+            Projects
+          </Navbar.Link>
+        </Link>
+      </Navbar.Collapse>
     </Navbar>
   );
 };
